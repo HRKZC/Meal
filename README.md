@@ -100,3 +100,8 @@ The employee and cashier portal shells are not proof that live redemption is rea
 - Treasury portal loads the report for a selected date range and displays total vouchers, totals by cafeteria/day, and transaction rows using the actual Apps Script report field names.
 - HR create/edit forms for cashier, cafeteria, and administrator records, employee PIN reset UI, and camera-based mobile QR scanning remain follow-up items. The corresponding server-side HR actions are exposed in the Apps Script bridge.
 - A GitHub Actions workflow now runs `npm install` and `npm run build` for pushes to development branches and pull requests. Check the workflow result before merging.
+
+
+### Current build status
+
+The first GitHub Actions run reached TypeScript compilation and found an escaped-line-break syntax issue in the cashier handlers. That issue has been corrected in the development branch; the corrected commit still needs a fresh successful CI run before the PR is ready to merge.
