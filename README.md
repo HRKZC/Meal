@@ -91,3 +91,12 @@ The employee and cashier portal shells are not proof that live redemption is rea
 - The cashier workspace now accepts a scanned token from a USB/Bluetooth QR reader (which types into the input) or a pasted token, requests server-side validation, displays the returned employee details/photo when provided, and asks for explicit cashier confirmation before submitting redemption.
 - These screens depend on the Apps Script JSON actions `issueMealQr`, `cashierPreviewQr`, and `confirmMeal`. They are interface/API wiring only until the Apps Script adapter is reconciled against the actual existing `Code.gs` and tested with real cashier and employee accounts.
 - No live camera scanning is claimed yet; mobile camera scanning remains a follow-up.
+
+
+## HR and Treasury workspaces
+
+- HR portal uses `adminLogin` and provides live read views for employees, cashiers, cafeterias, and administrator accounts.
+- HR can import employee rows from CSV (required columns: `Employee_ID`, `Name`; optional: `Department`, `Status`) and upload employee photos to the configured private Drive folder.
+- Treasury portal loads the report for a selected date range and displays total vouchers, totals by cafeteria/day, and transaction rows using the actual Apps Script report field names.
+- HR create/edit forms for cashier, cafeteria, and administrator records, employee PIN reset UI, and camera-based mobile QR scanning remain follow-up items. The corresponding server-side HR actions are exposed in the Apps Script bridge.
+- A GitHub Actions workflow now runs `npm install` and `npm run build` for pushes to development branches and pull requests. Check the workflow result before merging.
