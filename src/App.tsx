@@ -16,18 +16,20 @@ function readPortal():"home"|Portal {const v=location.hash.replace("#/","") as P
 function CashierQrScanner({onDecode,onError}:{onDecode:(value:string)=>void;onError:(value:string)=>void}) {
  const [active,setActive]=useState(false);
  const videoRef=useRef<HTMLVideoElement|null>(null);
+ const onDecodeRef=useRef(onDecode),onErrorRef=useRef(onError);
+ onDecodeRef.current=onDecode;onErrorRef.current=onError;
  useEffect(()=>{
   if(!active||!videoRef.current)return;
-  let cancelled=false;
+  let cancelled=false,decoded=false;
   let controls:{stop:()=>void}|undefined;
   const reader=new BrowserQRCodeReader();
   reader.decodeFromConstraints({video:{facingMode:{ideal:"environment"}}},videoRef.current,(result,_error,scannerControls)=>{
-   if(result&&!cancelled){onDecode(result.getText());scannerControls?.stop();setActive(false);}
-  }).then(c=>{controls=c;if(cancelled)c.stop();}).catch(err=>{
-   if(!cancelled){setActive(false);onError(err instanceof Error?err.message:"تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا واستخدم HTTPS.");}
+   if(result&&!cancelled&&!decoded){decoded=true;onDecodeRef.current(result.getText());scannerControls?.stop();setActive(false);}
+  }).then(c=>{controls=c;if(cancelled||decoded)c.stop();}).catch(err=>{
+   if(!cancelled){setActive(false);onErrorRef.current(err instanceof Error?err.message:"تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا واستخدم HTTPS.");}
   });
   return ()=>{cancelled=true;controls?.stop();};
- },[active,onDecode,onError]);
+ },[active]);
  return <div className="qr-scanner">
   <div className="scanner-actions">
    <button type="button" className={active?"secondary":"primary"} onClick={()=>setActive(v=>!v)}><ScanLine size={17}/>{active?"إيقاف الكاميرا":"فتح الكاميرا ومسح QR"}</button>
