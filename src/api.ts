@@ -12,5 +12,7 @@ export const mealApi = {
   cashierLogin: (cashierId: string, pin: string) => call<{sessionToken:string;cashier:{id:string;name:string;cafeteria?:string}}>("cashierLogin",{cashierId,pin}),
   employeeStatus: (sessionToken: string) => call<{status:"AVAILABLE"|"REDEEMED"|"INELIGIBLE";message?:string}>("getMealStatus",{sessionToken}),
   issueQr: (sessionToken: string) => call<{qrPayload:string;expiresAt:string;ttlSeconds:number}>("issueMealQr",{sessionToken}),
+  cashierPreview: (sessionToken: string, qrPayload: string) => call<{valid:boolean;employee:{id:string;name:string;department?:string;photoDataUrl?:string};cafeteriaName?:string}>("cashierPreviewQr",{sessionToken,qrPayload}),
+  confirmMeal: (sessionToken: string, qrPayload: string) => call<{success:boolean;message?:string}>("confirmMeal",{sessionToken,qrPayload}),
   logout: (sessionToken: string) => call("logout",{sessionToken})
 };
