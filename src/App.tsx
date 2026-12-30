@@ -26,7 +26,7 @@ function CashierQrScanner({onDecode,onError}:{onDecode:(value:string)=>void;onEr
   }).then(c=>{controls=c;if(cancelled)c.stop();}).catch(err=>{
    if(!cancelled){setActive(false);onError(err instanceof Error?err.message:"تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا واستخدم HTTPS.");}
   });
-  return ()=>{cancelled=true;controls?.stop();reader.reset();};
+  return ()=>{cancelled=true;controls?.stop();};
  },[active,onDecode,onError]);
  return <div className="qr-scanner">
   <div className="scanner-actions">
