@@ -1,14 +1,72 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f7545" />
-    <meta name="description" content="بوابة وجبات الموظفين" />
-    <title>وجبات الموظفين</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f7545">
+  <meta name="description" content="البوابة الرئيسية لنظام إدارة وجبات الموظفين">
+  <title>Meal Management | بوابة النظام</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+    :root{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#173326;background:#f3f7f4}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#dcefe3 0,transparent 36%),#f4f7f5}
+    .wrap{max-width:1100px;margin:auto;padding:26px 22px 30px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 22px;border-bottom:1px solid #dfe9e2}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:#0f7545;color:white;display:grid;place-items:center;box-shadow:0 8px 20px #0f75452b}.brand b{display:block;font-size:17px}.brand small{color:#829188;direction:ltr;display:block;font-size:10px}
+    .tag{font-size:12px;color:#16804d;background:#e6f4ea;border:1px solid #d4eadb;border-radius:30px;padding:8px 13px}
+    .hero{text-align:center;padding:65px 10px 38px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:#18804d;direction:ltr}.hero h1{font-size:clamp(32px,5vw,49px);margin:12px 0;color:#153522}.hero h1 span{color:#16804d}.hero p{color:#78877e;font-size:15px;line-height:2;margin:0 auto;max-width:600px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:850px;margin:0 auto}
+    .card{background:#fff;border:1px solid #e4ece6;border-radius:21px;padding:23px;display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;box-shadow:0 12px 35px #183b240a;transition:.2s}
+    .card:hover{transform:translateY(-3px);border-color:#a9d4b7;box-shadow:0 16px 35px #183b2415}
+    .ico{width:55px;height:55px;flex:0 0 55px;border-radius:17px;background:#edf7f0;color:#117b48;display:grid;place-items:center}
+    .card h2{font-size:17px;margin:0 0 4px}.card p{font-size:12px;color:#819087;margin:0;line-height:1.7}.arrow{margin-right:auto;color:#9aaba0;font-size:20px}
+    .notice{max-width:850px;margin:20px auto 0;padding:13px 16px;background:#fff9e9;border:1px solid #f0e3bd;border-radius:13px;color:#826b32;font-size:12px;line-height:1.8}
+    footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dfe9e2;margin-top:55px;padding-top:18px;color:#96a39b;font-size:11px}
+    @media(max-width:650px){.wrap{padding:15px}.hero{padding:43px 5px 27px}.hero p{font-size:13px}.grid{grid-template-columns:1fr;gap:11px}.card{padding:17px;border-radius:17px}.ico{width:49px;height:49px;flex-basis:49px}.tag{font-size:10px}footer{margin-top:35px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v7M4 2v4a3 3 0 0 0 6 0V2M7 9v13M17 2c-3 3-3 8 0 10v10M17 2v20"/></svg>
+      </div>
+      <div><b>نظام إدارة وجبات الموظفين</b><small>MEAL MANAGEMENT PLATFORM</small></div>
+    </div>
+    <span class="tag">بوابة الخدمات الداخلية</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WELCOME TO MEAL MANAGEMENT</div>
+      <h1>مرحباً بك في <span>بوابة الوجبات</span></h1>
+      <p>اختر البوابة المناسبة للمتابعة. لكل مستخدم صلاحياته الخاصة، وتُسجّل عمليات الصرف مركزيًا لضمان دقة المتابعة والجرد.</p>
+    </section>
+
+    <section class="grid" aria-label="بوابات النظام">
+      <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=employee">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 17h6"/></svg></div>
+        <div><h2>بوابة الموظفين</h2><p>تسجيل الدخول وعرض استحقاق الوجبة ورمز QR.</p></div><span class="arrow">←</span>
+      </a>
+      <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=cashier">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16v13H4zM7 7V4h10v3M8 12h8M8 16h4"/></svg></div>
+        <div><h2>بوابة الكاشير</h2><p>مسح رمز الموظف والتحقق من صلاحية الصرف.</p></div><span class="arrow">←</span>
+      </a>
+      <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=admin">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h2>بوابة إدارة الموارد البشرية</h2><p>إدارة الموظفين والحسابات والصور والصلاحيات.</p></div><span class="arrow">←</span>
+      </a>
+      <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=treasury">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 18V9m4 9V9m6 9V9m4 9V9M3 6l9-4 9 4v2H3z"/></svg></div>
+        <div><h2>Treasury &amp; Trade</h2><p>متابعة عدد الفواتشر وتقارير الصرف والجرد.</p></div><span class="arrow">←</span>
+      </a>
+    </section>
+    <div class="notice">تنبيه: الروابط الحالية تفتح صفحات Google Apps Script الحالية. عند نشر بوابات Vercel النهائية، يمكن استبدال كل رابط بعنوان البوابة الجديدة دون تغيير تصميم الصفحة.</div>
+  </main>
+  <footer><span>© <span id="year"></span> Meal Management</span><span>نظام الوجبات الداخلي</span></footer>
+</div>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
 </html>
