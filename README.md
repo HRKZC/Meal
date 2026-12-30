@@ -59,3 +59,25 @@ Copy `.env.example` values into Vercel Environment Variables. Do not commit real
 - Replace `public/pwa-192.png` and `public/pwa-512.png` with your logo exported as PNG at exactly 192x192 and 512x512 pixels. Keep the same filenames, or update the paths in `manifest.json`.
 - Change the app/package version in `package.json` under `version` (currently `0.1.0`). Example: `0.1.1` for a small fix, `0.2.0` for a feature update, and `1.0.0` for the first production release.
 - After changing the branding or version, commit and push to GitHub; Vercel will rebuild and deploy. For installed PWAs, users may need to close and reopen the app to receive the updated icon/name.
+
+
+## Apps Script integration added on the development branch
+
+The file `apps-script/Integration.gs` defines the JSON `doPost(e)` bridge used by the Vercel API proxy and the current frontend action names. It must be added to the **same Apps Script project** as the existing backend functions in `Code.gs`; it is not a standalone replacement for the backend.
+
+### Employee photo storage
+
+The integration uses the private Google Drive folder ID supplied for this project:
+`1aRR-qmFYADEPTmnlJXoI8q8R_1i3EOYH`
+
+After adding `Integration.gs` to Apps Script, run `configureMealPhotoFolder()` once from the Apps Script editor while signed in as the script owner. This verifies editor access and stores `MEAL_PHOTO_FOLDER_ID` in Script Properties. It does not make the folder or photos public.
+
+### Deployment checklist
+
+1. Add `apps-script/Integration.gs` to the existing Apps Script project alongside the existing `Code.gs`.
+2. Run `configureMealPhotoFolder()` once and authorize Drive access.
+3. Deploy a **new version** of the Apps Script Web App. The deployment must allow the Vercel server-side request to reach the script; do not expose the spreadsheet itself.
+4. Set `GAS_WEB_APP_URL` in Vercel Project Settings -> Environment Variables, then redeploy.
+5. Test employee login, cashier login, status, QR issuance, QR preview, and confirmation with test accounts before production.
+
+The employee and cashier portal shells are not proof that live redemption is ready. Cashier scanning UI, HR write operations, treasury UI, and end-to-end security testing remain to be completed. Never use a QR placeholder as a live meal pass.
