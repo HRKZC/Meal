@@ -5,6 +5,8 @@ Premium, Arabic-first employee meal portal built with React + Vite + PWA and dep
 ## Current scope
 - Employee login UI (employee ID + PIN).
 - Employee dashboard and meal eligibility state.
+- Actual QR image rendering in the employee portal (time-limited payload from the API).
+- Cashier token verification, employee detail preview, and confirmation UI; accepts QR scanner keyboard input or a pasted token.
 - PWA manifest and install prompt.
 - Server-side Vercel proxy to Google Apps Script.
 - API adapter prepared for the existing Apps Script backend.
@@ -81,3 +83,11 @@ After adding `Integration.gs` to Apps Script, run `configureMealPhotoFolder()` o
 5. Test employee login, cashier login, status, QR issuance, QR preview, and confirmation with test accounts before production.
 
 The employee and cashier portal shells are not proof that live redemption is ready. Cashier scanning UI, HR write operations, treasury UI, and end-to-end security testing remain to be completed. Never use a QR placeholder as a live meal pass.
+
+
+## Latest development update
+
+- The employee QR panel now renders a real QR graphic from the server-issued payload and shows its expiry countdown.
+- The cashier workspace now accepts a scanned token from a USB/Bluetooth QR reader (which types into the input) or a pasted token, requests server-side validation, displays the returned employee details/photo when provided, and asks for explicit cashier confirmation before submitting redemption.
+- These screens depend on the Apps Script JSON actions `issueMealQr`, `cashierPreviewQr`, and `confirmMeal`. They are interface/API wiring only until the Apps Script adapter is reconciled against the actual existing `Code.gs` and tested with real cashier and employee accounts.
+- No live camera scanning is claimed yet; mobile camera scanning remains a follow-up.
