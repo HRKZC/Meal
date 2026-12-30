@@ -130,12 +130,31 @@ function routeMealAction_(action, p) {
     }
     case "hrListEmployees":
       return hrListEmployees(String(p.sessionToken || ""));
+    case "hrImportEmployees":
+      return hrImportEmployees(String(p.sessionToken || ""), Array.isArray(p.items) ? p.items : []);
+    case "hrUploadPhoto":
+      return hrUploadPhoto(
+        String(p.sessionToken || ""),
+        String(p.employeeId || ""),
+        String(p.dataUrl || ""),
+        String(p.fileName || "employee-photo")
+      );
+    case "hrRemovePhoto":
+      return hrRemovePhoto(String(p.sessionToken || ""), String(p.employeeId || ""));
+    case "adminSetPin":
+      return adminSetPin(String(p.sessionToken || ""), String(p.employeeId || ""), String(p.pin || ""));
     case "hrListCashiers":
       return hrListCashiers(String(p.sessionToken || ""));
+    case "hrSaveCashier":
+      return hrSaveCashier(String(p.sessionToken || ""), p.data || {});
     case "hrListCafeterias":
       return hrListCafeterias(String(p.sessionToken || ""));
+    case "hrSaveCafeteria":
+      return hrSaveCafeteria(String(p.sessionToken || ""), p.data || {});
     case "hrListAdmins":
       return hrListAdmins(String(p.sessionToken || ""));
+    case "hrSaveAdmin":
+      return hrSaveAdmin(String(p.sessionToken || ""), p.data || {});
     default:
       throw new Error("طلب غير معروف: " + action);
   }
