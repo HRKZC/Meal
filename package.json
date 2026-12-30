@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "@vercel/node": "^3.2.29",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "qrcode.react": "^4.2.0",
+    "@zxing/browser": "^0.1.5"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",

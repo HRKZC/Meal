@@ -1,186 +1,19 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f7545">
-  <meta name="description" content="البوابة الرئيسية لنظام إدارة وجبات الموظفين">
-  <title>نظام إدارة وجبات الموظفين</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f3f7f4;
-      color: #173326;
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: auto;
-      padding: 25px 18px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #dce8df;
-      padding-bottom: 20px;
-    }
-
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      color: #0f7545;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 65px 10px 40px;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      color: #718078;
-      line-height: 2;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .card {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 25px;
-      background: white;
-      border: 1px solid #e2ebe4;
-      border-radius: 18px;
-      text-decoration: none;
-      color: #173326;
-      box-shadow: 0 8px 25px #1733260a;
-      transition: .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #0f7545;
-    }
-
-    .icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: #eaf5ed;
-      color: #0f7545;
-      border-radius: 14px;
-      font-size: 23px;
-    }
-
-    .card h2 {
-      font-size: 17px;
-      margin: 0 0 8px;
-    }
-
-    .card p {
-      font-size: 12px;
-      color: #829087;
-      margin: 0;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 45px 10px 15px;
-      color: #96a39b;
-      font-size: 12px;
-    }
-
-    @media(max-width:600px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 40px; }
-      .card { padding: 19px; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#123c2b" />
+<meta name="description" content="منصة إدارة وجبات الموظفين" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="وجباتي" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/pwa-192.png" />
+<title>وجبات الموظفين</title>
 </head>
-
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">🍽 نظام إدارة وجبات الموظفين</div>
-      <span>البوابة الرئيسية</span>
-    </header>
-
-    <main>
-      <section class="hero">
-        <h1>مرحباً بك في بوابة الوجبات</h1>
-        <p>
-          اختر البوابة المناسبة لاستخدام النظام.
-          جميع عمليات صرف الوجبات تتم من خلال النظام المركزي.
-        </p>
-      </section>
-
-      <section class="grid">
-
-        <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=employee">
-          <div class="icon">👤</div>
-          <div>
-            <h2>بوابة الموظفين</h2>
-            <p>تسجيل الدخول وعرض استحقاق الوجبة ورمز QR.</p>
-          </div>
-        </a>
-
-        <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=cashier">
-          <div class="icon">🧾</div>
-          <div>
-            <h2>بوابة الكاشير</h2>
-            <p>مسح رمز QR والتحقق من صلاحية الصرف.</p>
-          </div>
-        </a>
-
-        <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=admin">
-          <div class="icon">🛡️</div>
-          <div>
-            <h2>إدارة الموارد البشرية</h2>
-            <p>إدارة الموظفين والحسابات والصلاحيات.</p>
-          </div>
-        </a>
-
-        <a class="card" href="https://script.google.com/macros/s/AKfycbxhfJcjUZQ4ZVDIX5zlQjBUKNO2rXQ_7HNqUS7VVkIv85Rt38_cWEJ5onNLFK6G7-Dt/exec?page=treasury">
-          <div class="icon">🏦</div>
-          <div>
-            <h2>Treasury &amp; Trade</h2>
-            <p>تقارير الصرف والفواتشر والجرد.</p>
-          </div>
-        </a>
-
-      </section>
-    </main>
-
-    <footer>
-      © <span id="year"></span> Meal Management Platform
-    </footer>
-  </div>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
