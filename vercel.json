@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/meal", "destination": "/api/meal.ts" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
